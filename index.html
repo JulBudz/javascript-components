@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Юлия Бааджи">
+  <title>Интерактивные JavaScript-компоненты · Юлия Бааджи</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="components.js" defer></script>
+</head>
+<body>
+  <header class="shell hero">
+    <div><p class="eyebrow" data-text="variant">Вариант 3</p><h1 data-text="title">JavaScript-компоненты</h1></div>
+    <p data-text="intro">Семь интерактивных примеров на чистом JavaScript.</p>
+  </header>
+  <main class="shell grid">
+    <section class="card calculator" id="calculator" aria-labelledby="calc-title">
+      <h2 id="calc-title" data-text="calc">Калькулятор</h2>
+      <form id="calc-form">
+        <div class="numbers">
+          <label><span data-text="first">Первое число</span><input name="first" type="number" step="any" value="12" required></label>
+          <label><span data-text="second">Второе число</span><input name="second" type="number" step="any" value="4" required></label>
+        </div>
+        <label><span data-text="operation">Операция</span>
+          <select name="operation"><option value="+" data-text="plus">Сложение (+)</option><option value="-" data-text="minus">Вычитание (−)</option><option value="*" data-text="multiply">Умножение (×)</option><option value="/" data-text="divide">Деление (÷)</option></select>
+        </label>
+        <button data-text="calculate">Вычислить</button>
+        <output id="result" aria-live="polite"></output>
+      </form>
+    </section>
+    <section class="card appearance" aria-labelledby="theme-title">
+      <h2 id="theme-title" data-text="theme">Тема</h2>
+      <p data-text="themeHint">Измените оформление всей страницы.</p>
+      <button id="theme" type="button" class="secondary" aria-pressed="false" data-text="dark">Тёмная тема</button>
+    </section>
+    <section class="card language" aria-labelledby="lang-title">
+      <h2 id="lang-title" data-text="language">Язык</h2>
+      <p data-text="languageHint">Выберите язык интерфейса.</p>
+      <div class="choices" id="language"><button type="button" data-lang="ru" lang="ru">Русский</button><button type="button" data-lang="en" lang="en">English</button></div>
+    </section>
+    <section class="card" aria-labelledby="modal-heading">
+      <h2 id="modal-heading" data-text="modal">Модальное окно</h2>
+      <p data-text="modalHint">Перетащите окно за заголовок или потяните за правый нижний угол.</p>
+      <button type="button" id="open-modal" data-text="open">Открыть окно</button>
+      <dialog id="dialog" aria-labelledby="modal-title">
+        <header id="drag-handle"><h2 id="modal-title" data-text="modal">Модальное окно</h2>
+          <button type="button" class="icon" id="close-modal" data-label="close" aria-label="Закрыть">×</button></header>
+        <div class="dialog-body"><p data-text="modalHint">Перетащите окно за заголовок или потяните за правый нижний угол.</p>
+          <button id="reset-modal" type="button" class="secondary" data-text="reset">Вернуть исходный размер и положение</button>
+        </div>
+        <span id="resize-handle" aria-hidden="true"></span>
+      </dialog>
+    </section>
+    <section class="card" aria-labelledby="toast-heading">
+      <h2 id="toast-heading" data-text="toast">Уведомление</h2>
+      <p data-text="toastHint">Уведомление закроется через 4 секунды.</p>
+      <button type="button" id="show-toast" data-text="showToast">Показать уведомление</button>
+      <div id="toast-box" hidden><span id="toast-message"></span><button type="button" class="icon" id="close-toast" data-label="close" aria-label="Закрыть">×</button></div>
+      <div class="sr-only" role="status" id="toast-status"></div>
+    </section>
+    <section class="card" aria-labelledby="rating-heading">
+      <h2 id="rating-heading" data-text="rating">Оценка</h2>
+      <div class="stars" role="group" data-label="rating" aria-label="Оценка">
+        <button type="button" data-rating="1">★</button><button type="button" data-rating="2">★</button><button type="button" data-rating="3">★</button><button type="button" data-rating="4">★</button><button type="button" data-rating="5">★</button>
+      </div>
+      <p id="rating-value" aria-live="polite" data-text="unrated">Выберите от 1 до 5 звёзд.</p>
+    </section>
+    <section class="card author-card" aria-labelledby="author-heading">
+      <div class="author-mark" aria-hidden="true">ЮБ</div>
+      <div>
+        <p class="eyebrow">Автор работы</p>
+        <h2 id="author-heading">Юлия Бааджи</h2>
+        <p>Студентка 3 курса</p>
+      </div>
+    </section>
+    <section class="card font-card" aria-labelledby="font-heading">
+      <h2 id="font-heading" data-text="font">Размер шрифта</h2>
+      <p data-text="fontHint">Настройка меняет размер текста всей страницы.</p>
+      <label for="font" class="sr-only" data-text="font">Размер шрифта</label>
+      <div class="font-row"><input id="font" type="range" min="14" max="22" value="16" step="1"><output id="font-value" for="font">16 px</output></div>
+    </section>
+  </main>
+</body>
+</html>
